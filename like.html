@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wishlist</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#000000",
+                        "background-light": "#F9F9F9",
+                        "background-dark": "#191919",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+        /* Sidebar */
+        .sidebar-overlay{opacity:0;pointer-events:none;transition:opacity .3s ease}
+        .sidebar-overlay.open{opacity:1;pointer-events:auto}
+        .sidebar-panel{transform:translateX(-100%);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+        .sidebar-panel.open{transform:translateX(0)}
+        .menu-item{opacity:0;transform:translateX(-20px)}
+        /* Toast */
+        .toast{position:fixed;top:80px;right:20px;z-index:9999;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;transform:translateX(120%);transition:transform .3s ease;max-width:320px}
+        .toast.show{transform:translateX(0)}
+        .toast-success{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+        .toast-error{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+        .toast-info{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased selection:bg-primary selection:text-white">
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- Sidebar Overlay -->
+<div id="sidebar-overlay" class="sidebar-overlay fixed inset-0 z-[60] bg-black/40 backdrop-blur-sm" onclick="closeSidebar()"></div>
+
+<!-- Sidebar Menu -->
+<aside id="sidebar" class="sidebar-panel fixed top-0 left-0 z-[70] h-full w-[280px] bg-white dark:bg-background-dark flex flex-col shadow-2xl">
+  <div class="flex items-center justify-between px-6 py-5 border-b border-slate-100 dark:border-white/10">
+    <h2 class="font-serif text-xl font-bold text-primary dark:text-white">a ʞ i ʞ</h2>
+    <button onclick="closeSidebar()" class="text-slate-400 hover:text-primary transition-colors">
+      <span class="material-symbols-outlined !text-[24px]">close</span>
+    </button>
+  </div>
+  <nav class="flex-1 px-6 py-6 flex flex-col gap-1 overflow-y-auto">
+    <a href="index.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">home</span>
+      <span class="text-sm">Início</span>
+    </a>
+    <a href="loja.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">storefront</span>
+      <span class="text-sm">Loja</span>
+    </a>
+    <a href="like.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-primary dark:text-white bg-slate-50 dark:bg-white/5 font-medium transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">favorite</span>
+      <span class="text-sm">Favoritos</span>
+    </a>
+    <a href="carrinho.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">shopping_bag</span>
+      <span class="text-sm">Carrinho</span>
+    </a>
+    <a href="perfil.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">person</span>
+      <span class="text-sm">Meu Perfil</span>
+    </a>
+    <div class="menu-item my-3 border-t border-slate-100 dark:border-white/10"></div>
+    <a href="#custom" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">diamond</span>
+      <span class="text-sm">Encomenda Personalizada</span>
+    </a>
+    <a href="#contato" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">help</span>
+      <span class="text-sm">Ajuda &amp; Contato</span>
+    </a>
+  </nav>
+  <div class="px-6 py-5 border-t border-slate-100 dark:border-white/10">
+    <p class="text-[10px] font-medium uppercase tracking-widest text-slate-400">Feito à mão por uma gostosa</p>
+  </div>
+</aside>
+
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden pb-20">
+<header class="fixed top-0 z-50 w-full transition-all duration-300 bg-background-light/90 backdrop-blur-md dark:bg-background-dark/90 border-b border-transparent">
+<div class="flex items-center justify-between px-4 py-3">
+<button onclick="openSidebar()" class="text-slate-900 dark:text-slate-100 hover:text-primary transition-colors">
+<span class="material-symbols-outlined !text-[28px]">menu</span>
+</button>
+<h1 class="font-serif text-xl font-bold tracking-tight text-primary dark:text-white absolute left-1/2 -translate-x-1/2">
+                Wishlist
+            </h1>
+<div class="flex items-center gap-4">
+<a href="carrinho.html" class="text-slate-900 dark:text-slate-100 hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined !text-[28px]">shopping_bag</span>
+<span class="cart-badge absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white hidden">0</span>
+</a>
+</div>
+</div>
+</header>
+<main class="flex-1 pt-[70px] px-4">
+<div class="mb-6 flex items-center justify-between">
+<span id="wishlist-count" class="text-xs font-bold uppercase tracking-widest text-slate-400">0 saved items</span>
+<button onclick="clearAllWishlist()" class="text-xs font-bold uppercase tracking-widest text-primary/60 dark:text-white/60 hover:text-red-500 transition-colors">clear</button>
+</div>
+
+<!-- Wishlist items container -->
+<div id="wishlist-items" class="flex flex-col gap-6"></div>
+
+<!-- Empty state -->
+<div id="wishlist-empty" class="hidden flex flex-col items-center justify-center py-20 text-center">
+<span class="material-symbols-outlined !text-[64px] text-slate-200 mb-4">favorite</span>
+<h3 class="font-serif text-xl text-slate-900 dark:text-white mb-2">Nenhum favorito ainda</h3>
+<p class="text-sm text-slate-400 mb-6 max-w-[240px]">Explore a loja e toque no coração para salvar seus produtos favoritos</p>
+<a href="loja.html" class="rounded bg-primary px-8 py-3 text-xs font-bold uppercase tracking-widest text-white transition-all active:scale-95">
+Explorar Loja
+</a>
+</div>
+</main>
+</div>
+
+<script src="js/store.js"></script>
+<script>
+var menuOpen = false;
+var menuAnimating = false;
+
+// Map product IDs to local images
+var productImages = {
+  1: 'img/top.jpeg',
+  2: 'img/saia.jpg',
+  3: 'img/vestido 1.jpg',
+  4: 'img/modelo5.jpeg',
+  5: 'img/k.jpg',
+  6: 'img/modelo6.jpeg',
+  7: 'img/bolsa.jpeg'
+};
+
+// French product names matching loja.html
+var productNames = {
+  1: 'Top océanique',
+  2: 'Jupe',
+  3: 'Robe tressée',
+  4: 'Séance chaude',
+  5: 'Accessoire K',
+  6: 'Robe noire',
+  7: 'Bolsa de Crochê'
+};
+
+function getProductImage(product) {
+  return productImages[product.id] || product.image;
+}
+
+function getProductName(product) {
+  return product.display_name || productNames[product.id] || product.name;
+}
+
+function getProductPrice(product) {
+  return product.display_price || product.price;
+}
+
+function renderWishlist() {
+  var container = document.getElementById('wishlist-items');
+  var emptyState = document.getElementById('wishlist-empty');
+  var countEl = document.getElementById('wishlist-count');
+  var items = Store.getWishlist();
+
+  if (!items || items.length === 0) {
+    container.innerHTML = '';
+    container.classList.add('hidden');
+    emptyState.classList.remove('hidden');
+    countEl.textContent = '0 itens salvos';
+    return;
+  }
+
+  container.classList.remove('hidden');
+  emptyState.classList.add('hidden');
+  countEl.textContent = items.length + (items.length === 1 ? ' saved item' : ' saved items');
+
+  var html = '';
+  items.forEach(function(product) {
+    var inStock = product.stock > 0;
+    var imgUrl = getProductImage(product);
+    var name = getProductName(product);
+    var displayPrice = getProductPrice(product);
+
+    html += '<div class="flex gap-4 group ' + (!inStock ? 'opacity-80' : '') + '">';
+    html += '  <div class="h-36 w-28 flex-shrink-0 overflow-hidden rounded-lg bg-slate-200 relative">';
+    html += '    <div class="h-full w-full bg-cover bg-center ' + (!inStock ? 'grayscale' : '') + '" style="background-image: url(\'' + imgUrl + '\');"></div>';
+    if (!inStock) {
+      html += '    <div class="absolute inset-0 flex items-center justify-center bg-black/20">';
+      html += '      <span class="bg-black/80 px-2 py-1 text-[8px] font-bold text-white uppercase tracking-widest">Esgotado</span>';
+      html += '    </div>';
+    }
+    html += '  </div>';
+    html += '  <div class="flex flex-1 flex-col justify-between">';
+    html += '    <div>';
+    html += '      <div class="flex justify-between items-start">';
+    html += '        <h3 class="font-serif text-lg leading-tight text-slate-900 dark:text-white">' + name + '</h3>';
+    html += '        <button onclick="removeFromWishlist(' + product.id + ')" class="text-slate-400 hover:text-red-500 transition-colors">';
+    html += '          <span class="material-symbols-outlined !text-[20px]">close</span>';
+    html += '        </button>';
+    html += '      </div>';
+      html += '      <p class="mt-1 text-sm font-medium text-slate-500">€' + displayPrice.toFixed(2).replace('.', ',') + '</p>';
+    if (inStock) {
+      html += '      <span class="mt-1 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-green-600">';
+      html += '        <span class="h-1.5 w-1.5 rounded-full bg-green-600"></span>';
+      html += '       en stock';
+      html += '      </span>';
+    } else {
+      html += '      <span class="mt-1 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">';
+      html += '        <span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>';
+      html += '        Esgotado';
+      html += '      </span>';
+    }
+    html += '    </div>';
+    html += '    <div class="flex gap-2">';
+    if (inStock) {
+      html += '      <button onclick="addToCartFromWishlist(' + product.id + ')" class="flex-1 rounded bg-primary py-2.5 text-xs font-bold uppercase tracking-widest text-white transition-all active:scale-95 dark:bg-white dark:text-primary">';
+      html += '        ajouter à la voiture';
+      html += '      </button>';
+    } else {
+      html += '      <button class="flex-1 rounded border border-primary/20 bg-transparent py-2.5 text-xs font-bold uppercase tracking-widest text-primary/40 transition-all cursor-not-allowed dark:border-white/20 dark:text-white/40">';
+      html += '        Indisponível';
+      html += '      </button>';
+    }
+    html += '    </div>';
+    html += '  </div>';
+    html += '</div>';
+  });
+
+  container.innerHTML = html;
+}
+
+function removeFromWishlist(productId) {
+  var result = Store.toggleWishlist(productId);
+  if (result.success) {
+    showToast(result.message, 'info');
+    renderWishlist();
+  }
+}
+
+function addToCartFromWishlist(productId) {
+  var items = Store.getWishlist();
+  var product = items.find(function(p) { return p.id === productId; });
+  var name = product ? getProductName(product) : null;
+  var price = product ? getProductPrice(product) : null;
+  var result = Store.addToCart(productId, name, price);
+  if (result.needLogin) { window.location.href = 'login.html'; return; }
+  if (result.success) {
+    showToast(result.message, 'success');
+    updateCartBadge(result.cart_count);
+  } else {
+    showToast(result.error || 'Erro ao adicionar', 'error');
+  }
+}
+
+function clearAllWishlist() {
+  var items = Store.getWishlist();
+  if (!items || items.length === 0) {
+    showToast('A wishlist já está vazia', 'info');
+    return;
+  }
+  items.forEach(function(product) {
+    Store.toggleWishlist(product.id);
+  });
+  showToast('Wishlist limpa!', 'info');
+  renderWishlist();
+}
+
+function animateItems(items, show, onDone) {
+  var delay = 40;
+  var list = Array.from(items);
+  if (!show) list = list.reverse();
+  list.forEach(function(item, i) {
+    setTimeout(function() {
+      item.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+      item.style.opacity = show ? '1' : '0';
+      item.style.transform = show ? 'translateX(0)' : 'translateX(-20px)';
+    }, i * delay);
+  });
+  var total = list.length * delay + 50;
+  if (onDone) setTimeout(onDone, total);
+}
+
+function openSidebar() {
+  if (menuAnimating) return;
+  menuAnimating = true;
+  menuOpen = true;
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('sidebar-overlay');
+  var items = sidebar.querySelectorAll('.menu-item');
+  items.forEach(function(item) {
+    item.style.transition = 'none';
+    item.style.opacity = '0';
+    item.style.transform = 'translateX(-20px)';
+  });
+  sidebar.classList.add('open');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(function() {
+    animateItems(items, true, function() { menuAnimating = false; });
+  }, 150);
+}
+
+function closeSidebar() {
+  if (menuAnimating || !menuOpen) return;
+  menuAnimating = true;
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('sidebar-overlay');
+  var items = sidebar.querySelectorAll('.menu-item');
+  animateItems(items, false, function() {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    menuOpen = false;
+    menuAnimating = false;
+  });
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeSidebar();
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  var cartCount = Store.getCartCount();
+  updateCartBadge(cartCount);
+  renderWishlist();
+});
+</script>
+
+</body></html>

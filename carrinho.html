@@ -1,158 +1,449 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-br">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Carrinho - Crochê & Arte</title>
+<title>Products</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <script>
     tailwind.config = {
         darkMode: "class",
-        theme: { extend: { colors: { "primary":"#e64c73","sage":"#8ba88e","sage-light":"#f1f5f2","background-light":"#f8f6f6","background-dark":"#211115","surface-light":"#ffffff","surface-dark":"#2d1b20","text-main":"#171113","text-muted":"#87646d","accent-rose":"#fce7ea","accent-mint":"#e6f5f0","accent-cream":"#fff9e6","accent-grey":"#e5e7eb","accent-blue":"#f0f4f9" }, fontFamily:{"display":["Plus Jakarta Sans","sans-serif"]}, borderRadius:{"DEFAULT":"0.5rem","lg":"1rem","xl":"1.5rem","full":"9999px"} } } }
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#1A1A1A",
+                    "accent-gold": "#C5A059",
+                    "warm-taupe": "#A89B8D",
+                },
+                fontFamily: {
+                    "display": ["Manrope", "sans-serif"],
+                    "serif": ["Playfair Display", "serif"],
+                },
+                borderRadius: {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+                },
+            },
+        },
+    }
 </script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <style>
-    body{font-family:'Plus Jakarta Sans',sans-serif;min-height:100dvh}.pb-safe-area{padding-bottom:env(safe-area-inset-bottom,20px)}
-    .toast{position:fixed;top:80px;right:20px;z-index:9999;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;transform:translateX(120%);transition:transform .3s ease;max-width:320px}.toast.show{transform:translateX(0)}.toast-success{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}.toast-error{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.toast-info{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+    body { font-family: 'Manrope', sans-serif; min-height: 100dvh; background: #fff; color: #1A1A1A; }
+
+    /* Toast */
+    .toast { position: fixed; top: 80px; right: 20px; z-index: 9999; padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 600; transform: translateX(120%); transition: transform .3s ease; max-width: 320px; }
+    .toast.show { transform: translateX(0); }
+    .toast-success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .toast-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .toast-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+
+    /* Sidebar */
+    .sidebar-overlay { opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+    .sidebar-overlay.open { opacity: 1; pointer-events: auto; }
+    .sidebar-panel { transform: translateX(-100%); transition: transform .4s cubic-bezier(.22,1,.36,1); }
+    .sidebar-panel.open { transform: translateX(0); }
+    .menu-item { opacity: 0; transform: translateX(-20px); }
+
+    .luxury-shadow { box-shadow: 0 4px 20px -4px rgba(0,0,0,0.08); }
+    .shipping-bar-fill { transition: width 0.5s ease; }
 </style>
 </head>
-<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-slate-100 flex flex-col font-display antialiased selection:bg-primary selection:text-white">
+<body class="antialiased">
+
+<!-- Toast container -->
 <div id="toast-container"></div>
 
-<div class="sticky top-0 z-50 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md border-b border-primary/5">
-    <header class="px-4 py-3 flex items-center justify-between">
-        <a href="loja.html" class="text-text-main dark:text-white"><span class="material-symbols-outlined !text-[26px]">arrow_back_ios_new</span></a>
-        <div class="flex flex-col items-center"><h1 class="text-base font-bold tracking-tight text-text-main dark:text-white">Meu Carrinho</h1></div>
-        <div class="w-[26px]"></div>
-    </header>
+<!-- Sidebar Overlay -->
+<div id="sidebar-overlay" class="sidebar-overlay fixed inset-0 z-[60] bg-black/40 backdrop-blur-sm" onclick="closeSidebar()"></div>
+
+<!-- Sidebar Menu -->
+<aside id="sidebar" class="sidebar-panel fixed top-0 left-0 z-[70] h-full w-[280px] bg-white flex flex-col shadow-2xl">
+  <div class="flex items-center justify-between px-6 py-5 border-b border-slate-100">
+    <h2 class="font-serif text-xl font-bold text-primary">a ʞ i ʞ</h2>
+    <button onclick="closeSidebar()" class="text-slate-400 hover:text-primary transition-colors">
+      <span class="material-symbols-outlined !text-[24px]">close</span>
+    </button>
+  </div>
+  <nav class="flex-1 px-6 py-6 flex flex-col gap-1 overflow-y-auto">
+    <a href="index.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">home</span>
+      <span class="text-sm">Início</span>
+    </a>
+    <a href="loja.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">storefront</span>
+      <span class="text-sm">Loja</span>
+    </a>
+    <a href="like.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">favorite</span>
+      <span class="text-sm">Favoritos</span>
+    </a>
+    <a href="carrinho.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-primary bg-slate-50 font-medium transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">shopping_bag</span>
+      <span class="text-sm">Carrinho</span>
+    </a>
+    <a href="perfil.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">person</span>
+      <span class="text-sm">Meu Perfil</span>
+    </a>
+    <div class="menu-item my-3 border-t border-slate-100"></div>
+    <a href="#custom" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">diamond</span>
+      <span class="text-sm">Encomenda Personalizada</span>
+    </a>
+    <a href="#contato" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">help</span>
+      <span class="text-sm">Ajuda &amp; Contato</span>
+    </a>
+  </nav>
+  <div class="px-6 py-5 border-t border-slate-100">
+    <p class="text-[10px] font-medium uppercase tracking-widest text-slate-400">Feito à mão por uma gostosa</p>
+  </div>
+</aside>
+
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+
+<!-- Header -->
+<header class="fixed top-0 z-50 w-full bg-white/90 backdrop-blur-xl border-b border-slate-100">
+<div class="flex items-center justify-between px-6 py-4">
+    <button onclick="openSidebar()" class="text-primary">
+        <span class="material-symbols-outlined !text-[24px]">menu</span>
+    </button>
+    <h1 class="font-serif text-lg font-bold tracking-tight text-primary absolute left-1/2 -translate-x-1/2">
+        a ʞ i ʞ
+    </h1>
+    <a href="loja.html" class="text-primary hover:text-accent-gold transition-colors">
+        <span class="material-symbols-outlined !text-[22px]">storefront</span>
+    </a>
 </div>
+</header>
 
-<main class="flex-1 px-4 py-4 mb-[80px]">
-    <!-- Cart Items -->
-    <div id="cart-items" class="space-y-3 mb-4"></div>
+<!-- Main content -->
+<main class="flex-1 pt-20 pb-8 px-6">
 
-    <!-- Cart Summary -->
-    <div id="cart-summary" class="hidden">
-        <div class="bg-surface-light dark:bg-surface-dark rounded-xl p-4 border border-black/5 space-y-3 mb-4">
-            <div class="flex justify-between text-sm"><span class="text-text-muted">Subtotal</span><span id="subtotal" class="font-bold"></span></div>
-            <div class="flex justify-between text-sm"><span class="text-text-muted">Frete</span><span id="shipping" class="font-bold"></span></div>
-            <div id="free-shipping-hint" class="hidden">
-                <div class="bg-accent-mint rounded-lg p-2.5 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-sage !text-[18px]">local_shipping</span>
-                    <span class="text-xs text-sage font-medium" id="free-shipping-text"></span>
-                </div>
-            </div>
-            <hr class="border-gray-100 dark:border-gray-700"/>
-            <div class="flex justify-between"><span class="font-bold">Total</span><span id="total" class="text-lg font-extrabold text-primary"></span></div>
+    <!-- Page title -->
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h2 class="font-serif text-2xl font-bold text-primary">Carrinho</h2>
+            <p id="cart-count-label" class="text-xs text-slate-500 mt-0.5"></p>
         </div>
-        <button onclick="handleCheckout()" class="w-full py-3.5 rounded-xl bg-primary text-white font-bold text-sm shadow-lg shadow-primary/20 hover:shadow-primary/40 hover:bg-primary/90 transition-all flex items-center justify-center gap-2">
-            <span class="material-symbols-outlined !text-[20px]">shopping_cart_checkout</span>
-            Finalizar Pedido
+        <button id="btn-clear" onclick="clearCart()" class="hidden text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-red-500 transition-colors border-b border-slate-200 pb-0.5">
+            Limpar Tudo
         </button>
     </div>
 
-    <!-- Empty State -->
-    <div id="empty-state" class="hidden flex flex-col items-center justify-center py-20 text-center">
-        <div class="w-20 h-20 rounded-full bg-primary/5 flex items-center justify-center mb-4">
-            <span class="material-symbols-outlined text-primary/30 !text-[40px]">shopping_cart</span>
+    <!-- Free shipping bar -->
+    <div id="shipping-bar" class="hidden mb-6 bg-slate-50 rounded-xl p-4 border border-slate-100">
+        <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Frete Grátis</span>
+            <span id="shipping-bar-text" class="text-[10px] font-bold text-accent-gold"></span>
         </div>
-        <h3 class="text-lg font-bold text-text-main dark:text-white mb-2">Seu carrinho está vazio</h3>
-        <p class="text-sm text-text-muted mb-6">Adicione peças artesanais à sua coleção!</p>
-        <a href="loja.html" class="px-6 py-2.5 rounded-xl bg-primary text-white font-bold text-sm shadow-lg shadow-primary/20">Ver Produtos</a>
+        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="shipping-bar-fill" class="shipping-bar-fill h-full bg-accent-gold rounded-full" style="width: 0%"></div>
+        </div>
     </div>
+
+    <!-- Cart items -->
+    <div id="cart-items" class="space-y-4"></div>
+
+    <!-- Empty state -->
+    <div id="cart-empty" class="hidden py-20 text-center">
+        <span class="material-symbols-outlined text-slate-300 !text-[64px] mb-4">shopping_bag</span>
+        <h3 class="font-serif text-xl text-primary mb-2">Seu carrinho está vazio</h3>
+        <p class="text-sm text-slate-500 mb-6">Explore nossa coleção e adicione peças artesanais</p>
+        <a href="loja.html" class="inline-flex items-center gap-2 bg-primary text-white px-8 py-3 rounded-full text-xs font-bold uppercase tracking-[0.15em] hover:bg-primary/90 transition-all active:scale-[0.98]">
+            <span>Explorar Loja</span>
+            <span class="material-symbols-outlined !text-[18px]">arrow_forward</span>
+        </a>
+    </div>
+
+    <!-- Footer note -->
+    <div id="cart-note" class="hidden py-8 text-center">
+        <span class="material-symbols-outlined text-accent-gold/40 !text-[32px] mb-3">auto_awesome</span>
+        <p class="text-xs italic text-slate-400">Cada pedido é embalado à mão com carinho artesanal</p>
+    </div>
+
 </main>
 
-<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-50 border-t border-primary/10 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md pb-safe-area shadow-[0_-5px_20px_rgba(0,0,0,0.03)]"></nav>
+<!-- Checkout footer -->
+<div id="checkout-footer" class="hidden sticky bottom-0 z-40 bg-white/95 backdrop-blur-2xl border-t border-slate-100 p-6 pb-8">
+    <div class="max-w-md mx-auto space-y-3">
+        <div class="space-y-1.5">
+            <div class="flex justify-between text-xs tracking-wider text-slate-500 uppercase font-medium">
+                <span>Subtotal</span>
+                <span id="footer-subtotal">€0,00</span>
+            </div>
+            <div class="flex justify-between text-xs tracking-wider text-slate-500 uppercase font-medium">
+                <span>Envio</span>
+                <span id="footer-shipping">€0,00</span>
+            </div>
+            <div class="flex justify-between items-end pt-2 border-t border-slate-100">
+                <span class="font-serif text-xl italic text-primary">Total</span>
+                <div class="text-right">
+                    <span id="footer-total" class="block font-serif text-2xl text-primary">€0,00</span>
+                </div>
+            </div>
+        </div>
+        <button onclick="handleCheckout()" class="group relative w-full overflow-hidden rounded-full bg-primary py-4 transition-all active:scale-[0.98] hover:bg-primary/90">
+            <div class="flex items-center justify-center gap-3">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-white">Finalizar Pedido</span>
+                <span class="material-symbols-outlined !text-[20px] text-white">lock</span>
+            </div>
+        </button>
+        <p class="text-center text-[9px] tracking-widest uppercase text-slate-400">Compra 100% segura</p>
+    </div>
+</div>
+
+</div>
 
 <script src="js/store.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    renderNav('cart');
-    renderCart();
-});
-
-function renderCart() {
-    var totals = Store.getCartTotals();
-    var items = totals.items;
-    var container = document.getElementById('cart-items');
-    var summary = document.getElementById('cart-summary');
-    var empty = document.getElementById('empty-state');
-    updateCartBadge(Store.getCartCount());
-
-    if (!items.length) {
-        container.innerHTML = '';
-        summary.classList.add('hidden');
-        empty.classList.remove('hidden');
-        return;
-    }
-    empty.classList.add('hidden');
-    summary.classList.remove('hidden');
-
-    var html = '';
-    items.forEach(function(item) {
-        html += '<div class="flex gap-3 bg-surface-light dark:bg-surface-dark rounded-xl p-3 border border-black/5">';
-        html += '<img src="' + item.product.image + '" alt="' + item.product.name + '" class="w-20 h-20 rounded-lg object-cover flex-shrink-0"/>';
-        html += '<div class="flex-1 min-w-0">';
-        html += '<div class="flex items-start justify-between">';
-        html += '<div><h3 class="text-sm font-bold text-text-main dark:text-white line-clamp-1">' + item.product.name + '</h3>';
-        html += '<p class="text-xs text-text-muted">' + item.product.material + '</p></div>';
-        html += '<button onclick="removeItem(' + item.product.id + ')" class="text-text-muted hover:text-red-500 transition-colors ml-2"><span class="material-symbols-outlined !text-[18px]">close</span></button></div>';
-        html += '<div class="flex items-center justify-between mt-2">';
-        html += '<div class="flex items-center gap-2 bg-gray-50 dark:bg-black/20 rounded-lg px-1">';
-        html += '<button onclick="updateQty(' + item.product.id + ',' + (item.quantity - 1) + ')" class="w-7 h-7 flex items-center justify-center text-text-muted hover:text-primary transition-colors"><span class="material-symbols-outlined !text-[18px]">remove</span></button>';
-        html += '<span class="text-sm font-bold w-6 text-center">' + item.quantity + '</span>';
-        html += '<button onclick="updateQty(' + item.product.id + ',' + (item.quantity + 1) + ')" class="w-7 h-7 flex items-center justify-center text-text-muted hover:text-primary transition-colors"><span class="material-symbols-outlined !text-[18px]">add</span></button></div>';
-        html += '<span class="text-sm font-extrabold text-text-main dark:text-white">' + item.subtotal.toFixed(2) + '€</span>';
-        html += '</div></div></div>';
-    });
-    container.innerHTML = html;
-
-    document.getElementById('subtotal').textContent = totals.subtotal.toFixed(2) + '€';
-    document.getElementById('total').textContent = totals.total.toFixed(2) + '€';
-
-    var FREE_MIN = 150.00;
-    var SHIP_COST = 4.50;
-    var shippingEl = document.getElementById('shipping');
-    var hintEl = document.getElementById('free-shipping-hint');
-
-    if (totals.subtotal >= FREE_MIN) {
-        shippingEl.innerHTML = '<span class="text-sage">Grátis ✨</span>';
-        hintEl.classList.add('hidden');
-    } else {
-        shippingEl.textContent = SHIP_COST.toFixed(2) + '€';
-        var remaining = (FREE_MIN - totals.subtotal).toFixed(2);
-        hintEl.classList.remove('hidden');
-        document.getElementById('free-shipping-text').textContent = 'Faltam ' + remaining + '€ para frete grátis!';
-    }
+/* ── Toast ── */
+function showToast(msg, type) {
+    type = type || 'info';
+    var c = document.getElementById('toast-container');
+    var t = document.createElement('div');
+    t.className = 'toast toast-' + type;
+    t.textContent = msg;
+    c.appendChild(t);
+    requestAnimationFrame(function() { t.classList.add('show'); });
+    setTimeout(function() {
+        t.classList.remove('show');
+        setTimeout(function() { t.remove(); }, 350);
+    }, 3000);
 }
 
-function updateQty(productId, qty) {
-    if (qty < 1) { removeItem(productId); return; }
-    Store.updateCartItem(productId, qty);
+/* ── Image map ── */
+var IMAGE_MAP = {
+    1: 'img/top.jpeg',
+    2: 'img/saia.jpg',
+    3: 'img/vestido 1.jpg',
+    4: 'img/modelo5.jpeg',
+    5: 'img/k.jpg',
+    6: 'img/modelo6.jpeg',
+    7: 'img/bolsa.jpeg'
+};
+
+/* ── Sidebar ── */
+var menuOpen = false, menuAnimating = false;
+
+function animateItems(items, show, onDone) {
+    var delay = 40;
+    var list = Array.from(items);
+    if (!show) list = list.reverse();
+    list.forEach(function(item, i) {
+        setTimeout(function() {
+            item.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+            item.style.opacity = show ? '1' : '0';
+            item.style.transform = show ? 'translateX(0)' : 'translateX(-20px)';
+        }, i * delay);
+    });
+    if (onDone) setTimeout(onDone, list.length * delay + 50);
+}
+
+function openSidebar() {
+    if (menuAnimating) return;
+    menuAnimating = true; menuOpen = true;
+    var sidebar = document.getElementById('sidebar');
+    var overlay = document.getElementById('sidebar-overlay');
+    var items = sidebar.querySelectorAll('.menu-item');
+    items.forEach(function(item) { item.style.transition = 'none'; item.style.opacity = '0'; item.style.transform = 'translateX(-20px)'; });
+    sidebar.classList.add('open'); overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function() { animateItems(items, true, function() { menuAnimating = false; }); }, 150);
+}
+
+function closeSidebar() {
+    if (menuAnimating || !menuOpen) return;
+    menuAnimating = true;
+    var sidebar = document.getElementById('sidebar');
+    var overlay = document.getElementById('sidebar-overlay');
+    var items = sidebar.querySelectorAll('.menu-item');
+    animateItems(items, false, function() {
+        sidebar.classList.remove('open'); overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        menuOpen = false; menuAnimating = false;
+    });
+}
+
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSidebar(); });
+
+/* ── Render Cart ── */
+function renderCart() {
+    var user = Store.getCurrentUser();
+    var container = document.getElementById('cart-items');
+    var emptyState = document.getElementById('cart-empty');
+    var footer = document.getElementById('checkout-footer');
+    var btnClear = document.getElementById('btn-clear');
+    var cartNote = document.getElementById('cart-note');
+    var shippingBar = document.getElementById('shipping-bar');
+    var countLabel = document.getElementById('cart-count-label');
+
+    if (!user) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        footer.classList.add('hidden');
+        btnClear.classList.add('hidden');
+        cartNote.classList.add('hidden');
+        shippingBar.classList.add('hidden');
+        countLabel.textContent = '';
+        emptyState.querySelector('h3').textContent = 'Faça login para ver seu carrinho';
+        emptyState.querySelector('p').textContent = 'Entre na sua conta para adicionar produtos';
+        var link = emptyState.querySelector('a');
+        link.href = 'login.html';
+        link.querySelector('span:first-child').textContent = 'Entrar';
+        return;
+    }
+
+    var totals = Store.getCartTotals();
+    var items = totals.items;
+
+    if (items.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        footer.classList.add('hidden');
+        btnClear.classList.add('hidden');
+        cartNote.classList.add('hidden');
+        shippingBar.classList.add('hidden');
+        countLabel.textContent = '0 itens';
+        emptyState.querySelector('h3').textContent = 'Seu carrinho está vazio';
+        emptyState.querySelector('p').textContent = 'Explore nossa coleção e adicione peças artesanais';
+        var link2 = emptyState.querySelector('a');
+        link2.href = 'loja.html';
+        link2.querySelector('span:first-child').textContent = 'Explorar Loja';
+        return;
+    }
+
+    emptyState.classList.add('hidden');
+    footer.classList.remove('hidden');
+    btnClear.classList.remove('hidden');
+    cartNote.classList.remove('hidden');
+
+    var totalCount = items.reduce(function(s, i) { return s + i.quantity; }, 0);
+    countLabel.textContent = totalCount + (totalCount === 1 ? ' item' : ' itens');
+
+    // Shipping bar
+    var FREE_MIN = Store.FREE_SHIPPING_MIN;
+    if (totals.subtotal < FREE_MIN) {
+        shippingBar.classList.remove('hidden');
+        var remaining = (FREE_MIN - totals.subtotal).toFixed(2).replace('.', ',');
+        document.getElementById('shipping-bar-text').textContent = 'Faltam €' + remaining;
+        var pct = Math.min(100, (totals.subtotal / FREE_MIN) * 100);
+        document.getElementById('shipping-bar-fill').style.width = pct + '%';
+    } else {
+        shippingBar.classList.remove('hidden');
+        document.getElementById('shipping-bar-text').textContent = 'Frete grátis ativado!';
+        document.getElementById('shipping-bar-fill').style.width = '100%';
+    }
+
+    // Render items
+    var html = '';
+    items.forEach(function(item) {
+        var p = item.product;
+        var displayName = item.display_name || p.name;
+        var displayPrice = item.display_price || p.price;
+        var img = IMAGE_MAP[p.id] || p.image;
+        var price = (displayPrice * item.quantity).toFixed(2).replace('.', ',');
+        var unitPrice = displayPrice.toFixed(2).replace('.', ',');
+
+        html += '<div class="group relative flex flex-col bg-white rounded-2xl p-4 luxury-shadow border border-slate-100">';
+        html += '  <div class="flex gap-4">';
+        html += '    <div class="relative h-28 w-20 shrink-0 overflow-hidden rounded-lg bg-slate-100">';
+        html += '      <img src="' + img + '" alt="' + displayName + '" class="h-full w-full object-cover"/>';
+        html += '    </div>';
+        html += '    <div class="flex flex-1 flex-col justify-between py-0.5">';
+        html += '      <div>';
+        html += '        <div class="flex justify-between items-start">';
+        html += '          <h3 class="font-serif text-base leading-tight font-medium text-primary">' + displayName + '</h3>';
+        html += '          <button onclick="removeItem(' + p.id + ')" class="text-slate-400 hover:text-red-500 transition-colors ml-2 shrink-0">';
+        html += '            <span class="material-symbols-outlined !text-[18px]">close</span>';
+        html += '          </button>';
+        html += '        </div>';
+        html += '        <p class="text-[10px] font-bold uppercase tracking-widest text-warm-taupe mt-1">' + p.material + '</p>';
+        html += '      </div>';
+        html += '      <div class="flex items-center justify-between mt-3">';
+        html += '        <div class="flex items-center bg-slate-50 rounded-full border border-slate-200">';
+        html += '          <button onclick="changeQty(' + p.id + ', ' + (item.quantity - 1) + ')" class="px-3 py-1.5 text-slate-500 hover:text-primary transition-colors">';
+        html += '            <span class="material-symbols-outlined !text-[16px]">remove</span>';
+        html += '          </button>';
+        html += '          <span class="px-2 text-xs font-bold text-primary min-w-[20px] text-center">' + item.quantity + '</span>';
+        html += '          <button onclick="changeQty(' + p.id + ', ' + (item.quantity + 1) + ')" class="px-3 py-1.5 text-slate-500 hover:text-primary transition-colors">';
+        html += '            <span class="material-symbols-outlined !text-[16px]">add</span>';
+        html += '          </button>';
+        html += '        </div>';
+        html += '        <div class="text-right">';
+        html += '          <p class="font-serif text-base font-medium text-primary">€' + price + '</p>';
+        if (item.quantity > 1) {
+            html += '      <p class="text-[9px] text-slate-400">€' + unitPrice + ' un.</p>';
+        }
+        html += '        </div>';
+        html += '      </div>';
+        html += '    </div>';
+        html += '  </div>';
+        html += '</div>';
+    });
+
+    container.innerHTML = html;
+
+    // Footer totals
+    document.getElementById('footer-subtotal').textContent = '€' + totals.subtotal.toFixed(2).replace('.', ',');
+    document.getElementById('footer-shipping').textContent = totals.shipping === 0 ? 'Grátis' : '€' + totals.shipping.toFixed(2).replace('.', ',');
+    document.getElementById('footer-total').textContent = '€' + totals.total.toFixed(2).replace('.', ',');
+}
+
+/* ── Actions ── */
+function changeQty(productId, newQty) {
+    if (newQty <= 0) {
+        removeItem(productId);
+        return;
+    }
+    Store.updateCartItem(productId, newQty);
     renderCart();
 }
 
 function removeItem(productId) {
+    var cart = Store.getCart();
+    var item = cart.find(function(x) { return x.product_id === productId; });
+    var name = (item && item.display_name) || (item && item.product ? item.product.name : 'Item');
     Store.removeFromCart(productId);
-    showToast('Item removido do carrinho', 'info');
+    showToast(name + ' removido do carrinho', 'info');
+    renderCart();
+}
+
+function clearCart() {
+    var cart = Store.getCart();
+    cart.forEach(function(item) {
+        Store.removeFromCart(item.product_id);
+    });
+    showToast('Carrinho limpo!', 'info');
     renderCart();
 }
 
 function handleCheckout() {
-    if (!Store.getCurrentUser()) {
-        showToast('Faça login para finalizar o pedido', 'error');
-        setTimeout(function() { window.location.href = 'login.html'; }, 800);
+    var result = Store.checkout();
+    if (result.needLogin) {
+        window.location.href = 'login.html';
         return;
     }
-    var result = Store.checkout();
     if (result.success) {
-        showToast('Pedido #' + result.order_id + ' realizado com sucesso! 🎉', 'success');
-        setTimeout(function() { renderCart(); }, 500);
+        showToast(result.message, 'success');
+        renderCart();
+        setTimeout(function() { window.location.href = 'perfil.html'; }, 1500);
     } else {
-        showToast(result.message, 'error');
+        showToast(result.error || 'Erro ao finalizar pedido', 'error');
     }
 }
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded', function() {
+    renderCart();
+});
 </script>
 </body>
 </html>
+

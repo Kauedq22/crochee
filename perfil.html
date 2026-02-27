@@ -1,297 +1,394 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-<head>
+<html lang="pt-BR"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Meu Perfil - Crochê & Arte</title>
+<title>perfil</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<script>
-    tailwind.config = {
-        darkMode: "class",
-        theme: { extend: { colors: { "primary":"#e64c73","sage":"#8ba88e","sage-light":"#f1f5f2","background-light":"#f8f6f6","background-dark":"#211115","surface-light":"#ffffff","surface-dark":"#2d1b20","text-main":"#171113","text-muted":"#87646d","accent-rose":"#fce7ea","accent-mint":"#e6f5f0","accent-cream":"#fff9e6","accent-grey":"#e5e7eb","accent-blue":"#f0f4f9" }, fontFamily:{"display":["Plus Jakarta Sans","sans-serif"]}, borderRadius:{"DEFAULT":"0.5rem","lg":"1rem","xl":"1.5rem","full":"9999px"} } } }
-</script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#000000",
+                        "background-light": "#F9F9F9",
+                        "background-dark": "#191919",
+                        "accent-gold": "#C5A059",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <style>
-    body{font-family:'Plus Jakarta Sans',sans-serif;min-height:100dvh}.pb-safe-area{padding-bottom:env(safe-area-inset-bottom,20px)}.hide-scrollbar::-webkit-scrollbar{display:none}.hide-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
-    .card-shadow { box-shadow: 0 4px 20px -2px rgba(230, 76, 115, 0.05); }
-    .toast{position:fixed;top:80px;right:20px;z-index:9999;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;transform:translateX(120%);transition:transform .3s ease;max-width:320px}.toast.show{transform:translateX(0)}.toast-success{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}.toast-error{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.toast-info{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body { min-height: max(884px, 100dvh); }
+    .sidebar-overlay { opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+    .sidebar-overlay.open { opacity: 1; pointer-events: auto; }
+    .sidebar-panel { transform: translateX(-100%); transition: transform .4s cubic-bezier(.22,1,.36,1); }
+    .sidebar-panel.open { transform: translateX(0); }
+    .menu-item { opacity: 0; transform: translateX(-20px); }
+    .toast { position: fixed; top: 80px; right: 20px; z-index: 9999; padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 600; transform: translateX(120%); transition: transform .3s ease; max-width: 320px; }
+    .toast.show { transform: translateX(0); }
+    .toast-success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .toast-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .toast-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .tab-btn { transition: all .2s ease; }
+    .tab-btn.active { border-color: #000; color: #000; }
 </style>
 </head>
-<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-slate-100 flex flex-col font-display antialiased selection:bg-primary selection:text-white">
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased selection:bg-primary selection:text-white">
+
+<!-- Toast Container -->
 <div id="toast-container"></div>
 
-<!-- Not logged in -->
-<div id="login-prompt" class="hidden flex-1 flex flex-col">
-    <header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-4 flex items-center justify-between border-b border-primary/5">
-        <a href="index.html" class="text-text-main dark:text-white"><span class="material-symbols-outlined !text-[24px]">arrow_back_ios_new</span></a>
-        <h1 class="text-base font-bold tracking-tight text-text-main dark:text-white">Meu Perfil</h1>
-        <div class="w-6"></div>
-    </header>
-    <div class="flex-1 flex flex-col items-center justify-center py-20 text-center px-6">
-        <div class="h-20 w-20 rounded-full bg-accent-rose flex items-center justify-center border-2 border-white shadow-sm mb-4">
-            <span class="material-symbols-outlined text-primary !text-[40px] opacity-40">person</span>
-        </div>
-        <h3 class="text-lg font-bold text-text-main dark:text-white mb-2">Faça login para ver seu perfil</h3>
-        <p class="text-sm text-text-muted mb-6">Entre ou crie uma conta para acompanhar seus pedidos</p>
-        <a href="login.html" class="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-sm font-bold text-white">Entrar</a>
-    </div>
+<!-- Sidebar Overlay -->
+<div id="sidebar-overlay" class="sidebar-overlay fixed inset-0 z-[60] bg-black/40 backdrop-blur-sm" onclick="closeSidebar()"></div>
+
+<!-- Sidebar Menu -->
+<aside id="sidebar" class="sidebar-panel fixed top-0 left-0 z-[70] h-full w-[280px] bg-white dark:bg-background-dark flex flex-col shadow-2xl">
+  <div class="flex items-center justify-between px-6 py-5 border-b border-slate-100 dark:border-white/10">
+    <h2 class="font-serif text-xl font-bold text-primary dark:text-white">a ʞ i ʞ</h2>
+    <button onclick="closeSidebar()" class="text-slate-400 hover:text-primary transition-colors">
+      <span class="material-symbols-outlined !text-[24px]">close</span>
+    </button>
+  </div>
+  <nav class="flex-1 px-6 py-6 flex flex-col gap-1 overflow-y-auto">
+    <a href="index.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">home</span>
+      <span class="text-sm">Início</span>
+    </a>
+    <a href="loja.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">storefront</span>
+      <span class="text-sm">Loja</span>
+    </a>
+    <a href="like.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">favorite</span>
+      <span class="text-sm">Favoritos</span>
+    </a>
+    <a href="carrinho.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">shopping_bag</span>
+      <span class="text-sm">Carrinho</span>
+    </a>
+    <a href="perfil.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-primary dark:text-white bg-slate-50 dark:bg-white/5 font-medium transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">person</span>
+      <span class="text-sm">Meu Perfil</span>
+    </a>
+    <div class="menu-item my-3 border-t border-slate-100 dark:border-white/10"></div>
+    <a href="#custom" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">diamond</span>
+      <span class="text-sm">Encomenda Personalizada</span>
+    </a>
+    <a href="#contato" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">help</span>
+      <span class="text-sm">Ajuda &amp; Contato</span>
+    </a>
+  </nav>
+  <div class="px-6 py-5 border-t border-slate-100 dark:border-white/10">
+    <p class="text-[10px] font-medium uppercase tracking-widest text-slate-400">Feito à mão por uma gostosa</p>
+  </div>
+</aside>
+
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden pb-24">
+
+<!-- Header -->
+<header class="fixed top-0 z-50 w-full transition-all duration-300 bg-background-light/90 backdrop-blur-md dark:bg-background-dark/90 border-b border-black/5">
+<div class="flex items-center justify-between px-4 py-4">
+<button onclick="openSidebar()" class="text-slate-900 dark:text-slate-100">
+<span class="material-symbols-outlined !text-[24px]">menu</span>
+</button>
+<h1 class="font-serif text-xl font-bold tracking-tight text-primary dark:text-white">
+    Meu Perfil
+</h1>
+<a href="carrinho.html" class="text-slate-900 dark:text-slate-100 relative">
+<span class="material-symbols-outlined !text-[24px]">shopping_bag</span>
+<span class="cart-badge absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white hidden">0</span>
+</a>
+</div>
+</header>
+
+<!-- Main Content -->
+<main class="flex-1 pt-20 px-4">
+
+<!-- Not Logged In State -->
+<div id="not-logged" class="hidden flex flex-col items-center justify-center py-20 text-center">
+<span class="material-symbols-outlined !text-[64px] text-slate-200 mb-4">account_circle</span>
+<h3 class="font-serif text-xl text-slate-900 dark:text-white mb-2">Faça login para ver seu perfil</h3>
+<p class="text-sm text-slate-400 mb-6 max-w-[240px]">Entre na sua conta para acessar pedidos, favoritos e dados pessoais</p>
+<a href="login.html" class="rounded bg-primary px-8 py-3 text-xs font-bold uppercase tracking-widest text-white transition-all active:scale-95">
+Entrar
+</a>
 </div>
 
-<!-- Logged in content -->
-<div id="profile-content" class="hidden flex-1 flex flex-col">
-    <header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-4 flex items-center justify-between border-b border-primary/5">
-        <a href="index.html" class="text-text-main dark:text-white"><span class="material-symbols-outlined !text-[24px]">arrow_back_ios_new</span></a>
-        <h1 class="text-base font-bold tracking-tight text-text-main dark:text-white">Meu Perfil</h1>
-        <div class="w-6"></div>
-    </header>
+<!-- Logged In Content -->
+<div id="logged-content" class="hidden">
 
-    <main class="flex-1 flex flex-col pb-[100px]">
-        <!-- Profile Info -->
-        <section class="px-6 pt-8 pb-6">
-            <div class="flex items-center gap-5">
-                <div class="relative">
-                    <div class="h-20 w-20 rounded-full bg-accent-rose flex items-center justify-center border-2 border-white shadow-sm overflow-hidden">
-                        <span class="material-symbols-outlined text-primary !text-[40px] opacity-40">person</span>
-                    </div>
-                </div>
-                <div>
-                    <h2 id="user-name" class="text-2xl font-extrabold text-text-main dark:text-white"></h2>
-                    <p id="user-since" class="text-sm text-text-muted font-medium"></p>
-                    <div class="mt-1 flex items-center gap-2">
-                        <span class="inline-flex h-2 w-2 rounded-full bg-green-500"></span>
-                        <span class="text-xs font-semibold text-green-600 uppercase tracking-wider">Conta Ativa</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Menu Options -->
-        <section class="px-6 grid grid-cols-1 gap-4">
-            <!-- Meus Pedidos -->
-            <a href="#orders-section" onclick="scrollToOrders()" class="flex items-center gap-4 p-5 rounded-xl bg-white dark:bg-surface-dark card-shadow border border-primary/5 text-left active:scale-[0.98] transition-transform">
-                <div class="h-12 w-12 rounded-lg bg-accent-rose flex items-center justify-center text-primary">
-                    <span class="material-symbols-outlined !text-[28px]">shopping_bag</span>
-                </div>
-                <div class="flex-1">
-                    <h3 class="font-bold text-text-main dark:text-white">Meus Pedidos</h3>
-                    <p id="orders-subtitle" class="text-xs text-text-muted">Nenhum pedido em andamento</p>
-                </div>
-                <span class="material-symbols-outlined text-text-muted/40">chevron_right</span>
-            </a>
-
-            <!-- Lista de Desejos -->
-            <div>
-                <button onclick="document.getElementById('wishlist-panel').classList.toggle('hidden')" class="w-full flex items-center gap-4 p-5 rounded-xl bg-white dark:bg-surface-dark card-shadow border border-primary/5 text-left active:scale-[0.98] transition-transform">
-                    <div class="h-12 w-12 rounded-lg bg-accent-mint flex items-center justify-center text-teal-600">
-                        <span class="material-symbols-outlined !text-[28px]">favorite</span>
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="font-bold text-text-main dark:text-white">Lista de Desejos</h3>
-                        <p id="wishlist-subtitle" class="text-xs text-text-muted">0 itens salvos</p>
-                    </div>
-                    <span class="material-symbols-outlined text-text-muted/40">chevron_right</span>
-                </button>
-
-                <div id="wishlist-panel" class="hidden mt-3 space-y-3"></div>
-            </div>
-
-            <!-- Endereços -->
-            <div class="flex items-center gap-4 p-5 rounded-xl bg-white dark:bg-surface-dark card-shadow border border-primary/5 text-left">
-                <div class="h-12 w-12 rounded-lg bg-accent-cream flex items-center justify-center text-amber-600">
-                    <span class="material-symbols-outlined !text-[28px]">location_on</span>
-                </div>
-                <div class="flex-1">
-                    <h3 class="font-bold text-text-main dark:text-white">Endereços</h3>
-                    <p id="address-text" class="text-xs text-text-muted">Nenhum endereço cadastrado</p>
-                </div>
-                <span class="material-symbols-outlined text-text-muted/40">chevron_right</span>
-            </div>
-
-            <!-- Email -->
-            <div class="flex items-center gap-4 p-5 rounded-xl bg-white dark:bg-surface-dark card-shadow border border-primary/5 text-left">
-                <div class="h-12 w-12 rounded-lg bg-accent-blue flex items-center justify-center text-blue-600">
-                    <span class="material-symbols-outlined !text-[28px]">mail</span>
-                </div>
-                <div class="flex-1">
-                    <h3 class="font-bold text-text-main dark:text-white">Email</h3>
-                    <p id="user-email" class="text-xs text-text-muted"></p>
-                </div>
-                <span class="material-symbols-outlined text-text-muted/40">chevron_right</span>
-            </div>
-        </section>
-
-        <!-- Orders History -->
-        <section id="orders-section" class="px-6 mt-8">
-            <h4 class="text-xs font-bold text-text-muted uppercase tracking-[0.2em] mb-4">Histórico de Pedidos</h4>
-            <div id="orders-list" class="space-y-3"></div>
-            <div id="orders-empty" class="hidden text-center py-6">
-                <span class="material-symbols-outlined text-4xl text-text-muted/20 mb-2">receipt_long</span>
-                <p class="text-xs text-text-muted">Nenhum pedido realizado ainda</p>
-            </div>
-        </section>
-
-        <!-- Support -->
-        <section class="px-6 mt-8">
-            <h4 class="text-xs font-bold text-text-muted uppercase tracking-[0.2em] mb-4">Suporte &amp; Ajuda</h4>
-            <div class="space-y-3">
-                <a class="flex items-center justify-between p-4 rounded-xl bg-accent-rose/30 border border-primary/5" href="#">
-                    <div class="flex items-center gap-3">
-                        <span class="material-symbols-outlined text-primary !text-[20px]">help_center</span>
-                        <span class="text-sm font-semibold text-text-main">Centro de Ajuda</span>
-                    </div>
-                </a>
-                <a class="flex items-center justify-between p-4 rounded-xl bg-accent-rose/30 border border-primary/5" href="https://wa.me/351937634985" target="_blank" rel="noopener noreferrer">
-                    <div class="flex items-center gap-3">
-                        <span class="material-symbols-outlined text-primary !text-[20px]">chat</span>
-                        <span class="text-sm font-semibold text-text-main">Falar com Atendente</span>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- Logout -->
-        <section class="px-6 mt-10">
-            <button onclick="handleLogout()" class="block w-full py-4 rounded-xl border-2 border-primary/10 text-primary font-bold text-sm transition-colors hover:bg-primary/5 active:scale-95 text-center">
-                Sair da Conta
-            </button>
-        </section>
-    </main>
+<!-- Profile Header -->
+<div class="flex flex-col items-center mb-8">
+<div class="relative mb-4">
+<div class="h-24 w-24 rounded-full border-2 border-accent-gold p-1">
+<div class="h-full w-full rounded-full bg-accent-gold/20 flex items-center justify-center">
+<span id="user-initials" class="font-serif text-2xl font-bold text-accent-gold"></span>
+</div>
+</div>
+</div>
+<h2 id="user-name" class="font-serif text-2xl font-semibold"></h2>
+<p id="user-email" class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 mt-1"></p>
+<p id="user-since" class="text-[10px] text-slate-400 mt-1"></p>
 </div>
 
-<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-50 border-t border-primary/10 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md pb-safe-area shadow-[0_-5px_20px_rgba(0,0,0,0.03)]"></nav>
+<!-- Stats Row -->
+<div class="grid grid-cols-3 gap-3 mb-6">
+<div class="bg-white dark:bg-zinc-900 rounded-xl p-3 text-center shadow-sm border border-black/5">
+<p id="stat-orders" class="text-xl font-bold text-primary">0</p>
+<p class="text-[9px] uppercase tracking-widest text-slate-400 mt-0.5">Pedidos</p>
+</div>
+<div class="bg-white dark:bg-zinc-900 rounded-xl p-3 text-center shadow-sm border border-black/5">
+<p id="stat-wishlist" class="text-xl font-bold text-primary">0</p>
+<p class="text-[9px] uppercase tracking-widest text-slate-400 mt-0.5">Favoritos</p>
+</div>
+<div class="bg-white dark:bg-zinc-900 rounded-xl p-3 text-center shadow-sm border border-black/5">
+<p id="stat-cart" class="text-xl font-bold text-primary">0</p>
+<p class="text-[9px] uppercase tracking-widest text-slate-400 mt-0.5">No Carrinho</p>
+</div>
+</div>
+
+<!-- Tabs -->
+<div class="flex border-b border-black/5 mb-6 sticky top-[68px] bg-background-light/95 backdrop-blur-sm z-40">
+<button onclick="switchTab('orders')" class="tab-btn flex-1 py-3 text-xs font-bold uppercase tracking-widest border-b-2 border-transparent text-slate-400" data-tab="orders">Pedidos</button>
+<button onclick="switchTab('address')" class="tab-btn flex-1 py-3 text-xs font-bold uppercase tracking-widest border-b-2 border-transparent text-slate-400" data-tab="address">Endereço</button>
+<button onclick="switchTab('settings')" class="tab-btn flex-1 py-3 text-xs font-bold uppercase tracking-widest border-b-2 border-transparent text-slate-400" data-tab="settings">Config</button>
+</div>
+
+<!-- Tab Content: Orders -->
+<div id="tab-orders" class="tab-content hidden">
+<div id="orders-list" class="space-y-4"></div>
+<div id="orders-empty" class="hidden flex flex-col items-center py-12 text-center">
+<span class="material-symbols-outlined !text-[48px] text-slate-200 mb-3">receipt_long</span>
+<p class="text-sm text-slate-400 mb-4">Nenhum pedido realizado ainda</p>
+<a href="loja.html" class="text-xs font-bold uppercase tracking-widest text-primary border-b border-primary pb-0.5">Explorar Loja</a>
+</div>
+</div>
+
+<!-- Tab Content: Address -->
+<div id="tab-address" class="tab-content hidden">
+<div id="address-info" class="bg-white dark:bg-zinc-900 rounded-xl p-5 shadow-sm border border-black/5">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined !text-[20px] text-accent-gold">location_on</span>
+<h4 class="text-sm font-bold uppercase tracking-widest">Endereço de Entrega</h4>
+</div>
+<div id="address-content"></div>
+</div>
+</div>
+
+<!-- Tab Content: Settings -->
+<div id="tab-settings" class="tab-content hidden space-y-4">
+<div class="bg-white dark:bg-zinc-900 rounded-xl p-5 shadow-sm border border-black/5">
+<h4 class="text-sm font-bold uppercase tracking-widest mb-4">Dados da Conta</h4>
+<div class="space-y-3">
+<div>
+<label class="text-[10px] uppercase tracking-widest text-slate-400 block mb-1">Nome</label>
+<p id="settings-name" class="text-sm font-medium"></p>
+</div>
+<div>
+<label class="text-[10px] uppercase tracking-widest text-slate-400 block mb-1">Email</label>
+<p id="settings-email" class="text-sm font-medium"></p>
+</div>
+<div>
+<label class="text-[10px] uppercase tracking-widest text-slate-400 block mb-1">Telefone</label>
+<p id="settings-phone" class="text-sm font-medium text-slate-400">—</p>
+</div>
+</div>
+</div>
+<button onclick="handleLogout()" class="w-full py-3.5 text-xs font-bold uppercase tracking-widest border border-red-200 text-red-500 rounded-xl transition-all hover:bg-red-50 active:scale-95">
+Sair da Conta
+</button>
+</div>
+
+</div><!-- /logged-content -->
+</main>
+</div>
 
 <script src="js/store.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    renderNav('profile');
-    updateCartBadge(Store.getCartCount());
+var menuOpen = false;
+var menuAnimating = false;
+var activeTab = 'orders';
 
-    var user = Store.getCurrentUser();
-    if (!user) {
-        document.getElementById('login-prompt').classList.remove('hidden');
-        document.getElementById('profile-content').classList.add('hidden');
-        return;
-    }
-    document.getElementById('login-prompt').classList.add('hidden');
-    document.getElementById('profile-content').classList.remove('hidden');
-
-    // User info
-    document.getElementById('user-name').textContent = user.name;
-    document.getElementById('user-email').textContent = user.email;
-
-    // "Cliente desde" date
-    var months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-    var created = new Date(user.created_at);
-    document.getElementById('user-since').textContent = 'Cliente desde ' + months[created.getMonth()] + ' ' + created.getFullYear();
-
-    // Address
-    if (user.addresses && user.addresses.length > 0) {
-        var addr = user.addresses.find(function(a) { return a.is_default; }) || user.addresses[0];
-        document.getElementById('address-text').textContent = addr.street + ' - ' + addr.city;
-    }
-
-    // Render sections
-    renderOrders();
-    renderWishlist();
-});
-
-function renderOrders() {
-    var orders = Store.getOrders();
-    var list = document.getElementById('orders-list');
-    var empty = document.getElementById('orders-empty');
-    var section = document.getElementById('orders-section');
-
-    // Subtitle count
-    var pendingCount = orders.filter(function(o) { return o.status === 'Pendente' || o.status === 'processando'; }).length;
-    var subtitle = document.getElementById('orders-subtitle');
-    if (pendingCount > 0) {
-        subtitle.textContent = pendingCount + ' pedido' + (pendingCount > 1 ? 's' : '') + ' em processamento';
-    } else {
-        subtitle.textContent = 'Nenhum pedido em andamento';
-    }
-
-    if (!orders.length) {
-        list.innerHTML = '';
-        empty.classList.remove('hidden');
-        return;
-    }
-    empty.classList.add('hidden');
-
-    var html = '';
-    var displayed = orders.slice(0, 5);
-    displayed.forEach(function(order) {
-        var date = new Date(order.date);
-        var dateStr = ('0' + date.getDate()).slice(-2) + '/' + ('0' + (date.getMonth()+1)).slice(-2) + '/' + date.getFullYear() + ' ' + ('0' + date.getHours()).slice(-2) + ':' + ('0' + date.getMinutes()).slice(-2);
-        var itemCount = order.items ? order.items.length : 0;
-
-        var statusClass = 'bg-amber-100 text-amber-700';
-        if (order.status === 'enviado' || order.status === 'Enviado') statusClass = 'bg-blue-100 text-blue-700';
-        else if (order.status === 'entregue' || order.status === 'Entregue') statusClass = 'bg-green-100 text-green-700';
-        else if (order.status === 'cancelado' || order.status === 'Cancelado') statusClass = 'bg-red-100 text-red-700';
-
-        html += '<div class="p-4 rounded-xl bg-white dark:bg-surface-dark border border-primary/5 card-shadow">';
-        html += '<div class="flex justify-between items-start mb-2">';
-        html += '<div><span class="text-xs font-bold text-text-main dark:text-white">Pedido #' + order.id + '</span>';
-        html += '<p class="text-[10px] text-text-muted">' + dateStr + '</p></div>';
-        html += '<span class="text-[10px] font-bold uppercase px-2 py-1 rounded-full ' + statusClass + '">' + order.status + '</span></div>';
-        html += '<div class="flex justify-between items-end">';
-        html += '<p class="text-[10px] text-text-muted">' + itemCount + ' ' + (itemCount === 1 ? 'item' : 'itens') + '</p>';
-        html += '<span class="text-sm font-extrabold text-primary">€ ' + order.total.toFixed(2) + '</span>';
-        html += '</div></div>';
-    });
-    list.innerHTML = html;
+var productImages = {
+  1: 'img/top.jpeg', 2: 'img/saia.jpg', 3: 'img/vestido 1.jpg',
+  4: 'img/modelo5.jpeg', 5: 'img/k.jpg', 6: 'img/modelo6.jpeg', 7: 'img/bolsa.jpeg'
+};
+function getProductImage(item) {
+  return productImages[item.product_id] || item.image || 'img/modelo1.jpeg';
 }
 
-function renderWishlist() {
-    var wishlist = Store.getWishlist();
-    var panel = document.getElementById('wishlist-panel');
-    var subtitle = document.getElementById('wishlist-subtitle');
-
-    subtitle.textContent = wishlist.length + ' ' + (wishlist.length === 1 ? 'item salvo' : 'itens salvos');
-
-    if (!wishlist.length) {
-        panel.innerHTML = '<div class="text-center py-6"><span class="material-symbols-outlined text-4xl text-text-muted/20 mb-2">favorite_border</span><p class="text-xs text-text-muted">Nenhum item na lista de desejos</p><a href="loja.html" class="inline-block mt-3 text-xs font-bold text-primary hover:underline">Explorar loja</a></div>';
-        return;
-    }
-
-    var html = '';
-    wishlist.forEach(function(p) {
-        html += '<div class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-surface-dark border border-primary/5 card-shadow">';
-        html += '<div class="h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg bg-accent-rose/20">';
-        html += '<img alt="' + p.name + '" class="h-full w-full object-cover" src="' + p.image + '"/></div>';
-        html += '<div class="flex-1 min-w-0">';
-        html += '<h4 class="text-sm font-bold text-text-main dark:text-white truncate">' + p.name + '</h4>';
-        html += '<p class="text-[11px] text-text-muted">' + p.material + '</p>';
-        html += '<span class="text-sm font-extrabold text-primary">€ ' + p.price.toFixed(2) + '</span></div>';
-        html += '<div class="flex flex-col gap-2 items-center">';
-        html += '<button onclick="addToCart(' + p.id + ')" class="h-8 w-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">';
-        html += '<span class="material-symbols-outlined !text-[18px]">add_shopping_cart</span></button>';
-        html += '<button onclick="removeWishItem(' + p.id + ')" class="h-8 w-8 rounded-full bg-red-50 text-red-400 flex items-center justify-center hover:bg-red-100 transition-colors">';
-        html += '<span class="material-symbols-outlined !text-[18px]">delete</span></button>';
-        html += '</div></div>';
-    });
-    panel.innerHTML = html;
-}
-
-function removeWishItem(productId) {
-    Store.toggleWishlist(productId);
-    showToast('Removido dos favoritos', 'info');
-    renderWishlist();
-}
-
-function scrollToOrders() {
+// Sidebar
+function animateItems(items, show, onDone) {
+  var delay = 40;
+  var list = Array.from(items);
+  if (!show) list = list.reverse();
+  list.forEach(function(item, i) {
     setTimeout(function() {
-        var el = document.getElementById('orders-section');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
+      item.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+      item.style.opacity = show ? '1' : '0';
+      item.style.transform = show ? 'translateX(0)' : 'translateX(-20px)';
+    }, i * delay);
+  });
+  var total = list.length * delay + 50;
+  if (onDone) setTimeout(onDone, total);
+}
+function openSidebar() {
+  if (menuAnimating) return;
+  menuAnimating = true; menuOpen = true;
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('sidebar-overlay');
+  var items = sidebar.querySelectorAll('.menu-item');
+  items.forEach(function(item) { item.style.transition = 'none'; item.style.opacity = '0'; item.style.transform = 'translateX(-20px)'; });
+  sidebar.classList.add('open'); overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(function() { animateItems(items, true, function() { menuAnimating = false; }); }, 150);
+}
+function closeSidebar() {
+  if (menuAnimating || !menuOpen) return;
+  menuAnimating = true;
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('sidebar-overlay');
+  var items = sidebar.querySelectorAll('.menu-item');
+  animateItems(items, false, function() {
+    sidebar.classList.remove('open'); overlay.classList.remove('open');
+    document.body.style.overflow = ''; menuOpen = false; menuAnimating = false;
+  });
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSidebar(); });
+
+// Tabs
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(function(t) {
+    if (t.getAttribute('data-tab') === tab) {
+      t.classList.add('active', 'border-primary', 'text-primary');
+      t.classList.remove('text-slate-400', 'border-transparent');
+    } else {
+      t.classList.remove('active', 'border-primary', 'text-primary');
+      t.classList.add('text-slate-400', 'border-transparent');
+    }
+  });
+  document.querySelectorAll('.tab-content').forEach(function(c) { c.classList.add('hidden'); });
+  var target = document.getElementById('tab-' + tab);
+  if (target) target.classList.remove('hidden');
+}
+
+// Render
+function renderProfile() {
+  var user = Store.getCurrentUser();
+  if (!user) {
+    document.getElementById('not-logged').classList.remove('hidden');
+    document.getElementById('logged-content').classList.add('hidden');
+    return;
+  }
+  document.getElementById('not-logged').classList.add('hidden');
+  document.getElementById('logged-content').classList.remove('hidden');
+
+  var names = user.name.split(' ');
+  var initials = names[0][0] + (names.length > 1 ? names[names.length - 1][0] : '');
+  document.getElementById('user-initials').textContent = initials.toUpperCase();
+  document.getElementById('user-name').textContent = user.name;
+  document.getElementById('user-email').textContent = user.email;
+  if (user.created_at) {
+    var d = new Date(user.created_at);
+    var months = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    document.getElementById('user-since').textContent = 'Membro desde ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  var orders = Store.getOrders();
+  var wishlist = Store.getWishlist();
+  var cartCount = Store.getCartCount();
+  document.getElementById('stat-orders').textContent = orders.length;
+  document.getElementById('stat-wishlist').textContent = wishlist.length;
+  document.getElementById('stat-cart').textContent = cartCount;
+
+  document.getElementById('settings-name').textContent = user.name;
+  document.getElementById('settings-email').textContent = user.email;
+  if (user.phone) document.getElementById('settings-phone').textContent = user.phone;
+
+  renderAddress(user);
+  renderOrders(orders);
+  switchTab('orders');
+}
+
+function renderAddress(user) {
+  var container = document.getElementById('address-content');
+  if (!user.addresses || !user.addresses.length) {
+    container.innerHTML = '<p class="text-sm text-slate-400">Nenhum endereço cadastrado</p>';
+    return;
+  }
+  var addr = user.addresses.find(function(a) { return a.is_default; }) || user.addresses[0];
+  var html = '<div class="flex items-center gap-2 mb-2">';
+  html += '<span class="bg-accent-gold/10 text-accent-gold text-[9px] font-bold px-2 py-0.5 rounded uppercase">' + addr.label + '</span>';
+  if (addr.is_default) html += '<span class="text-[9px] text-slate-400 uppercase tracking-widest">Padrão</span>';
+  html += '</div>';
+  html += '<p class="text-sm">' + addr.street + '</p>';
+  html += '<p class="text-sm text-slate-500">' + addr.city + (addr.country ? ', ' + addr.country : '') + '</p>';
+  container.innerHTML = html;
+}
+
+function renderOrders(orders) {
+  var list = document.getElementById('orders-list');
+  var empty = document.getElementById('orders-empty');
+  if (!orders.length) { list.innerHTML = ''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  var html = '';
+  orders.forEach(function(order) {
+    var date = new Date(order.date);
+    var dateStr = date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+    var statusClass = 'bg-yellow-100 text-yellow-700';
+    if (order.status === 'Entregue') statusClass = 'bg-green-100 text-green-700';
+    if (order.status === 'Cancelado') statusClass = 'bg-red-100 text-red-700';
+
+    html += '<div class="bg-white dark:bg-zinc-900 rounded-xl p-4 shadow-sm border border-black/5">';
+    html += '<div class="flex justify-between items-start mb-3"><div>';
+    html += '<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Pedido #' + order.id + '</p>';
+    html += '<p class="text-sm font-semibold">' + dateStr + '</p></div>';
+    html += '<span class="' + statusClass + ' text-[10px] font-bold px-2 py-1 rounded uppercase">' + order.status + '</span></div>';
+    html += '<div class="flex gap-2 mb-3 overflow-x-auto no-scrollbar">';
+    order.items.forEach(function(item) {
+      html += '<div class="h-16 w-12 flex-shrink-0 rounded bg-cover bg-center bg-slate-100" style="background-image: url(\'' + getProductImage(item) + '\');"></div>';
+    });
+    html += '</div>';
+    var itemCount = order.items.reduce(function(sum, i) { return sum + i.quantity; }, 0);
+    html += '<div class="flex justify-between items-center text-sm">';
+    html += '<span class="text-slate-500">' + itemCount + (itemCount === 1 ? ' item' : ' itens') + '</span>';
+    html += '<span class="font-bold">€' + order.total.toFixed(2).replace('.', ',') + '</span></div></div>';
+  });
+  list.innerHTML = html;
 }
 
 function handleLogout() {
-    Store.logout();
-    showToast('Logout realizado!', 'info');
-    setTimeout(function() { window.location.href = 'index.html'; }, 600);
+  Store.logout();
+  showToast('Sessão encerrada!', 'info');
+  setTimeout(function() { window.location.href = 'login.html'; }, 800);
 }
+
+document.addEventListener('DOMContentLoaded', function() {
+  var user = Store.getCurrentUser();
+  if (!user) {
+    document.getElementById('not-logged').classList.remove('hidden');
+    document.getElementById('logged-content').classList.add('hidden');
+  } else {
+    renderProfile();
+  }
+  updateCartBadge(Store.getCartCount());
+});
 </script>
-</body>
-</html>
+
+</body></html>

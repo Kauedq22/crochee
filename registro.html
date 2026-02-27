@@ -15,16 +15,72 @@
 <style>
     body{font-family:'Plus Jakarta Sans',sans-serif;min-height:100dvh}.pb-safe-area{padding-bottom:env(safe-area-inset-bottom,20px)}
     .toast{position:fixed;top:80px;right:20px;z-index:9999;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;transform:translateX(120%);transition:transform .3s ease;max-width:320px}.toast.show{transform:translateX(0)}.toast-success{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}.toast-error{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.toast-info{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+    /* Sidebar */
+    .sidebar-overlay{opacity:0;pointer-events:none;transition:opacity .3s ease}
+    .sidebar-overlay.open{opacity:1;pointer-events:auto}
+    .sidebar-panel{transform:translateX(-100%);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+    .sidebar-panel.open{transform:translateX(0)}
+    .menu-item{opacity:0;transform:translateX(-20px)}
 </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark text-text-main dark:text-slate-100 flex flex-col font-display antialiased selection:bg-primary selection:text-white">
 <div id="toast-container"></div>
 
+<!-- Sidebar Overlay -->
+<div id="sidebar-overlay" class="sidebar-overlay fixed inset-0 z-[60] bg-black/40 backdrop-blur-sm" onclick="closeSidebar()"></div>
+
+<!-- Sidebar Menu -->
+<aside id="sidebar" class="sidebar-panel fixed top-0 left-0 z-[70] h-full w-[280px] bg-white dark:bg-surface-dark flex flex-col shadow-2xl">
+  <div class="flex items-center justify-between px-6 py-5 border-b border-slate-100 dark:border-white/10">
+    <h2 class="text-xl font-bold text-text-main dark:text-white" style="font-family:'Plus Jakarta Sans',sans-serif">a ʞ i ʞ</h2>
+    <button onclick="closeSidebar()" class="text-slate-400 hover:text-primary transition-colors">
+      <span class="material-symbols-outlined !text-[24px]">close</span>
+    </button>
+  </div>
+  <nav class="flex-1 px-6 py-6 flex flex-col gap-1 overflow-y-auto">
+    <a href="index.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">home</span>
+      <span class="text-sm">Início</span>
+    </a>
+    <a href="loja.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">storefront</span>
+      <span class="text-sm">Loja</span>
+    </a>
+    <a href="like.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">favorite</span>
+      <span class="text-sm">Favoritos</span>
+    </a>
+    <a href="carrinho.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">shopping_bag</span>
+      <span class="text-sm">Carrinho</span>
+    </a>
+    <a href="perfil.html" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">person</span>
+      <span class="text-sm">Meu Perfil</span>
+    </a>
+    <div class="menu-item my-3 border-t border-slate-100 dark:border-white/10"></div>
+    <a href="#custom" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">diamond</span>
+      <span class="text-sm">Encomenda Personalizada</span>
+    </a>
+    <a href="#contato" class="menu-item flex items-center gap-4 px-3 py-3.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <span class="material-symbols-outlined !text-[22px]">help</span>
+      <span class="text-sm">Ajuda &amp; Contato</span>
+    </a>
+  </nav>
+  <div class="px-6 py-5 border-t border-slate-100 dark:border-white/10">
+    <p class="text-[10px] font-medium uppercase tracking-widest text-slate-400">Feito à mão por uma gostosa</p>
+  </div>
+</aside>
+
 <div class="sticky top-0 z-50 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md border-b border-primary/5">
     <header class="px-4 py-3 flex items-center justify-between">
-        <a href="login.html" class="text-text-main dark:text-white"><span class="material-symbols-outlined !text-[26px]">arrow_back_ios_new</span></a>
+        <button onclick="openSidebar()" class="text-text-main dark:text-white"><span class="material-symbols-outlined !text-[26px]">menu</span></button>
         <div class="flex flex-col items-center"><h1 class="text-base font-bold tracking-tight text-text-main dark:text-white">a ʞ i ʞ</h1></div>
-        <div class="w-[26px]"></div>
+        <a href="carrinho.html" class="text-text-main dark:text-white relative">
+            <span class="material-symbols-outlined !text-[26px]">shopping_bag</span>
+            <span class="cart-badge absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white hidden">0</span>
+        </a>
     </header>
 </div>
 
@@ -76,13 +132,70 @@
     </div>
 </main>
 
-<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-50 border-t border-primary/10 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md pb-safe-area shadow-[0_-5px_20px_rgba(0,0,0,0.03)]"></nav>
+<nav id="bottom-nav" class="hidden"></nav>
 
 <script src="js/store.js"></script>
 <script>
+var menuOpen = false;
+var menuAnimating = false;
+
+function animateItems(items, show, onDone) {
+  var delay = 40;
+  var list = Array.from(items);
+  if (!show) list = list.reverse();
+  list.forEach(function(item, i) {
+    setTimeout(function() {
+      item.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+      item.style.opacity = show ? '1' : '0';
+      item.style.transform = show ? 'translateX(0)' : 'translateX(-20px)';
+    }, i * delay);
+  });
+  var total = list.length * delay + 50;
+  if (onDone) setTimeout(onDone, total);
+}
+
+function openSidebar() {
+  if (menuAnimating) return;
+  menuAnimating = true;
+  menuOpen = true;
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('sidebar-overlay');
+  var items = sidebar.querySelectorAll('.menu-item');
+  items.forEach(function(item) {
+    item.style.transition = 'none';
+    item.style.opacity = '0';
+    item.style.transform = 'translateX(-20px)';
+  });
+  sidebar.classList.add('open');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(function() {
+    animateItems(items, true, function() { menuAnimating = false; });
+  }, 150);
+}
+
+function closeSidebar() {
+  if (menuAnimating || !menuOpen) return;
+  menuAnimating = true;
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('sidebar-overlay');
+  var items = sidebar.querySelectorAll('.menu-item');
+  animateItems(items, false, function() {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    menuOpen = false;
+    menuAnimating = false;
+  });
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeSidebar();
+});
+
 document.addEventListener('DOMContentLoaded', function() {
-    renderNav('');
-    if (Store.getCurrentUser()) { window.location.href = 'perfil.html'; }
+    updateCartBadge(Store.getCartCount());
+    if (Store.getCurrentUser()) { window.location.href = 'like.html'; }
 });
 
 function handleRegister(e) {
